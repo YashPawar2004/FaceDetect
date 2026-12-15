@@ -1,0 +1,159 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered face detection and celebrity recognition using AWS Rekognition.">
+    <title>FaceDetect AI | Face Detection & Celebrity Recognition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">FD</div>
+            <span>FaceDetect <strong>AI</strong></span>
+        </div>
+        <span class="system-status">
+            <span class="status-dot"></span>
+            System Online
+        </span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">AWS POWERED INTELLIGENCE</span>
+            <h1>AI Face Analysis<br><span>Made Simple.</span></h1>
+            <p>
+                Upload an image to detect faces, analyze facial attributes,
+                or recognize supported public celebrities using Amazon Rekognition.
+            </p>
+        </section>
+
+        <section class="workspace">
+
+            <div class="upload-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="step-label">STEP 01</span>
+                        <h2>Upload Image</h2>
+                    </div>
+                    <span class="file-limit">MAX 3 MB</span>
+                </div>
+
+                <label for="imageInput" class="upload-area" id="uploadArea">
+                    <div class="upload-icon">↑</div>
+                    <h3>Choose an image</h3>
+                    <p>Click here to browse JPG or PNG files</p>
+                    <span class="browse-button">Browse Files</span>
+                </label>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/png"
+                    hidden
+                >
+
+                <div class="preview-container" id="previewContainer" hidden>
+                    <div class="preview-header">
+                        <span>IMAGE PREVIEW</span>
+                        <button type="button" id="removeImage" class="text-button">
+                            Remove
+                        </button>
+                    </div>
+                    <div class="image-wrapper">
+                        <img id="imagePreview" alt="Selected image preview">
+                        <canvas id="resultCanvas"></canvas>
+                    </div>
+                    <p id="fileName" class="file-name"></p>
+                </div>
+
+                <div class="mode-selector">
+                    <label for="analysisMode">Select Analysis Mode</label>
+                    <select id="analysisMode">
+                        <option value="detect">Face Detection</option>
+                        <option value="celebrity">Celebrity Recognition</option>
+                    </select>
+                    <p>
+                        Celebrity Recognition only identifies supported public celebrities.
+                    </p>
+                </div>
+
+                <button id="detectButton" class="primary-button" disabled>
+                    <span>Analyze Faces</span>
+                    <span>→</span>
+                </button>
+
+                <p class="privacy-note">
+                    Images are processed for analysis and are not saved in your S3 bucket.
+                </p>
+            </div>
+
+            <div class="results-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="step-label">STEP 02</span>
+                        <h2>Analysis Results</h2>
+                    </div>
+                    <span class="result-badge" id="resultStatus">Waiting</span>
+                </div>
+
+                <div class="count-panel">
+                    <div>
+                        <span class="metric-label">FACES DETECTED</span>
+                        <div class="face-count" id="faceCount">--</div>
+                    </div>
+                    <div class="face-symbol">◎</div>
+                </div>
+
+                <div id="messageBox" class="message-box">
+                    Upload an image and click Analyze Faces to see the results.
+                </div>
+
+                <div class="details-heading">
+                    <h3>Analysis Details</h3>
+                    <span id="detailsCount">0 results</span>
+                </div>
+
+                <div id="faceDetails" class="face-details">
+                    <div class="empty-state">
+                        <div class="empty-icon">⌕</div>
+                        <p>Analysis results will appear here.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="info-section">
+            <div class="info-card">
+                <span class="info-icon">◉</span>
+                <h3>Face Detection</h3>
+                <p>Detects human faces and analyzes facial attributes.</p>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">▣</span>
+                <h3>Celebrity Recognition</h3>
+                <p>Attempts to match supported public celebrities.</p>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">⌘</span>
+                <h3>AWS Integration</h3>
+                <p>Uses Amazon Rekognition through AWS Lambda.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>FaceDetect AI · Powered by AWS Rekognition</p>
+        <p>Face Detection & Supported Celebrity Recognition</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
